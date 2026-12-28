@@ -12,6 +12,7 @@ export interface CreateCreditCardData {
   closingDay: number
   dueDay: number
   color: string
+  allowImport: boolean
 }
 
 export interface UpdateCreditCardData {
@@ -23,6 +24,7 @@ export interface UpdateCreditCardData {
   closingDay?: number
   dueDay?: number
   color?: string
+  allowImport?: boolean
 }
 
 export interface ICreditCardsRepository {

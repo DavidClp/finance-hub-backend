@@ -1,6 +1,7 @@
 import { prisma } from '../../../infra/database/prisma'
 import {
   CreatePlanningData,
+  CreatePlanningItemData,
   IPlanningsRepository,
   PlanningItemRecord,
   PlanningRecord,
@@ -16,23 +17,28 @@ const includeItems = {
 
 export class PrismaPlanningsRepository implements IPlanningsRepository {
   async create(data: CreatePlanningData): Promise<PlanningRecord> {
-    const { items, ...planning } = data
+    const { items, userId, ...planning } = data
 
     return prisma.planning.create({
       data: {
         ...planning,
-        items: items?.length
+        user: { connect: { id: userId } },
+        ...(items?.length
           ? {
-              create: items.map((item) => ({
-                name: item.name,
-                amount: item.amount,
-                quantity: item.quantity ?? null,
-                completed: item.completed ?? false,
-                priority: item.priority ?? 'medium',
-                category: item.category ?? null,
-              })),
+              items: {
+                create: items.map((item) => ({
+                  name: item.name,
+                  amount: item.amount,
+                  quantity: item.quantity ?? null,
+                  completed: item.completed ?? false,
+                  priority: item.priority ?? 'medium',
+                  category: item.category ?? null,
+                  link: item.link ?? null,
+                  imageUrl: item.imageUrl ?? null,
+                })),
+              },
             }
-          : undefined,
+          : {}),
       },
       include: includeItems,
     })
@@ -88,9 +94,29 @@ export class PrismaPlanningsRepository implements IPlanningsRepository {
     itemId: string,
     data: UpdatePlanningItemData,
   ): Promise<PlanningItemRecord> {
+    const payload = Object.fromEntries(
+      Object.entries(data).filter(([, value]) => value !== undefined),
+    ) as UpdatePlanningItemData
+
     return prisma.planningItem.update({
       where: { id: itemId },
-      data,
+      data: payload,
+    })
+  }
+
+  async createItem(planningId: string, _userId: string, data: CreatePlanningItemData): Promise<PlanningItemRecord> {
+    return prisma.planningItem.create({
+      data: {
+        planningId,
+        name: data.name,
+        amount: data.amount,
+        quantity: data.quantity ?? null,
+        completed: data.completed ?? false,
+        priority: data.priority ?? 'medium',
+        category: data.category ?? null,
+        link: data.link ?? null,
+        imageUrl: data.imageUrl ?? null,
+      },
     })
   }
 }

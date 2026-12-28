@@ -15,6 +15,7 @@ type CardInput = {
   closingDay: number
   dueDay: number
   color: string
+  allowImport: boolean
 }
 
 export class CreateCreditCardUseCase {
@@ -31,6 +32,7 @@ export class CreateCreditCardUseCase {
       closingDay: input.closingDay,
       dueDay: input.dueDay,
       color: input.color,
+      allowImport: input.allowImport,
     })
 
     return serializeCreditCard(card)
@@ -80,6 +82,7 @@ export class UpdateCreditCardUseCase {
       closingDay: input.closingDay,
       dueDay: input.dueDay,
       color: input.color,
+      allowImport: input.allowImport,
     })
 
     return serializeCreditCard(card)

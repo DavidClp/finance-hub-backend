@@ -12,6 +12,7 @@ export function serializeCreditCard(card: CreditCardRecord) {
     closingDay: card.closingDay,
     dueDay: card.dueDay,
     color: card.color,
+    allowImport: card.allowImport,
   }
 }
 

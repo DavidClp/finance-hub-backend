@@ -54,6 +54,7 @@ export interface ITransactionsRepository {
   create(data: CreateTransactionData): Promise<TransactionRecord>
   createMany(data: CreateTransactionData[]): Promise<TransactionRecord[]>
   findMany(filters: ListTransactionsFilters): Promise<{ items: TransactionRecord[]; total: number }>
+  findAllByCreditCard(creditCardId: string, userId: string): Promise<TransactionRecord[]>
   findById(id: string, userId: string): Promise<TransactionRecord | null>
   update(id: string, data: UpdateTransactionData): Promise<TransactionRecord>
   delete(id: string, userId: string): Promise<void>

@@ -63,6 +63,13 @@ export class PrismaTransactionsRepository implements ITransactionsRepository {
     return { items, total }
   }
 
+  async findAllByCreditCard(creditCardId: string, userId: string): Promise<TransactionRecord[]> {
+    return prisma.transaction.findMany({
+      where: { creditCardId, userId },
+      orderBy: [{ paymentDate: 'asc' }, { date: 'asc' }],
+    })
+  }
+
   async findById(id: string, userId: string): Promise<TransactionRecord | null> {
     return prisma.transaction.findFirst({ where: { id, userId } })
   }

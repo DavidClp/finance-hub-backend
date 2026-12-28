@@ -10,13 +10,15 @@ export interface CreatePlanningItemData {
   completed?: boolean
   priority?: Priority
   category?: string | null
+  link?: string | null
+  imageUrl?: string | null
 }
 
 export interface CreatePlanningData {
   userId: string
   name: string
   description?: string | null
-  targetAmount: number
+  targetAmount: number | null
   deadline: Date
   icon: string
   items?: CreatePlanningItemData[]
@@ -25,7 +27,7 @@ export interface CreatePlanningData {
 export interface UpdatePlanningData {
   name?: string
   description?: string | null
-  targetAmount?: number
+  targetAmount?: number | null
   deadline?: Date
   icon?: string
 }
@@ -37,6 +39,8 @@ export interface UpdatePlanningItemData {
   completed?: boolean
   priority?: Priority
   category?: string | null
+  link?: string | null
+  imageUrl?: string | null
 }
 
 export interface IPlanningsRepository {
@@ -50,6 +54,11 @@ export interface IPlanningsRepository {
     planningId: string,
     itemId: string,
     data: UpdatePlanningItemData,
+  ): Promise<PlanningItemRecord>
+  createItem(
+    planningId: string,
+    userId: string,
+    data: CreatePlanningItemData,
   ): Promise<PlanningItemRecord>
   findByIdWithItems(id: string, userId: string): Promise<PlanningRecord | null>
 }

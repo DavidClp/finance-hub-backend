@@ -95,6 +95,7 @@ model CreditCard {
   closingDay     Int       @map("closing_day")
   dueDay         Int       @map("due_day")
   color          String    @default("#4F46E5")
+  allowImport    Boolean   @default(false) @map("allow_import")
   createdAt      DateTime  @default(now()) @map("created_at")
   updatedAt      DateTime  @updatedAt @map("updated_at")
 
@@ -143,7 +144,7 @@ model Planning {
   userId       String   @map("user_id")
   name         String
   description  String?
-  targetAmount Int      @map("target_amount")
+  targetAmount Int?     @map("target_amount")
   deadline     DateTime @db.Date
   icon         String
   createdAt    DateTime @default(now()) @map("created_at")
@@ -165,6 +166,8 @@ model PlanningItem {
   completed  Boolean  @default(false)
   priority   Priority @default(medium)
   category   String?
+  link       String?  @db.VarChar(2048)
+  imageUrl   String?  @map("image_url") @db.VarChar(2048)
   createdAt  DateTime @default(now()) @map("created_at")
   updatedAt  DateTime @updatedAt @map("updated_at")
 

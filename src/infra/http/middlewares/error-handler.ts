@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express'
+import multer from 'multer'
 import { AppError } from '../../../shared/errors/AppError'
 import { ZodError } from 'zod'
 
@@ -14,6 +15,19 @@ export function errorHandler(
         code: error.code,
         message: error.message,
         ...(error.fields ? { fields: error.fields } : {}),
+      },
+    })
+  }
+
+  if (error instanceof multer.MulterError) {
+    const message =
+      error.code === 'LIMIT_FILE_SIZE'
+        ? 'O arquivo PDF excede o limite máximo de 10 MB.'
+        : 'Erro no envio do arquivo.'
+    return response.status(400).json({
+      error: {
+        code: 'UPLOAD_ERROR',
+        message,
       },
     })
   }

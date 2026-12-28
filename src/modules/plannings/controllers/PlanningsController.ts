@@ -1,6 +1,7 @@
 import { Request, Response } from 'express'
 import { PrismaPlanningsRepository } from '../repositories/PrismaPlanningsRepository'
 import {
+  CreatePlanningItemUseCase,
   CreatePlanningUseCase,
   DeletePlanningUseCase,
   GetPlanningUseCase,
@@ -40,6 +41,12 @@ export class PlanningsController {
     const useCase = new DeletePlanningUseCase(planningsRepository)
     await useCase.execute(request.user!.id, request.params.id)
     return response.status(204).send()
+  }
+
+  async createItem(request: Request, response: Response) {
+    const useCase = new CreatePlanningItemUseCase(planningsRepository)
+    const data = await useCase.execute(request.user!.id, request.params.planningId, request.body)
+    return response.status(201).json({ data })
   }
 
   async updateItem(request: Request, response: Response) {

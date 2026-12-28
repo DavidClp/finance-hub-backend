@@ -15,6 +15,7 @@ export const createCreditCardSchema = z.object({
     .trim()
     .regex(/^#[0-9A-Fa-f]{6}$/, 'Cor deve ser hex (#RRGGBB)')
     .default('#4F46E5'),
+  allowImport: z.boolean().default(false),
 })
 
 export const updateCreditCardSchema = createCreditCardSchema.partial()
